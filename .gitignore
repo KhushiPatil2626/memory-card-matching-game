@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Temp / log files
+*.log
+*.tmp
+*.bak
+*.ps1
+
+# Node (not used here, but safe to exclude)
+node_modules/

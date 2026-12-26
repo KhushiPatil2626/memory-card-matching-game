@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Match – Train your brain. Beat your best.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════ BACKGROUND PARTICLES ═══════════════ -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HOME SCREEN
+  ════════════════════════════════════════════════════════ -->
+  <div class="screen" id="homeScreen">
+    <div class="home-wrap">
+
+      <!-- top-right controls -->
+      <div class="home-controls">
+        <button class="icon-btn" id="soundBtn" title="Toggle Sound" aria-label="Toggle Sound">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+
+      <!-- hero -->
+      <div class="hero">
+        <div class="hero-icon">🧠</div>
+        <h1 class="game-title">MEMORY MATCH</h1>
+        <p class="game-subtitle">Train your brain. Beat your best.</p>
+      </div>
+
+      <!-- best scores row -->
+      <div class="home-scores glass-card">
+        <div class="hs-item">
+          <span class="hs-label">🌱 Easy Best</span>
+          <span class="hs-value" id="hsBestEasy">--</span>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <span class="hs-label">🔥 Medium Best</span>
+          <span class="hs-value" id="hsBestMedium">--</span>
+        </div>
+        <div class="hs-divider"></div>
+        <div class="hs-item">
+          <span class="hs-label">💀 Hard Best</span>
+          <span class="hs-value" id="hsBestHard">--</span>
+        </div>
+      </div>
+
+      <!-- difficulty selector -->
+      <div class="home-diff-label">Choose Difficulty</div>
+      <div class="home-diff-grid">
+
+        <button class="home-diff-card active" data-diff="easy">
+          <div class="hdc-glow"></div>
+          <span class="hdc-icon">🌱</span>
+          <span class="hdc-name">Easy</span>
+          <span class="hdc-grid">4 × 4 grid</span>
+          <span class="hdc-cards">16 cards · 8 pairs</span>
+          <span class="hdc-tag">Perfect for beginners</span>
+        </button>
+
+        <button class="home-diff-card" data-diff="medium">
+          <div class="hdc-glow"></div>
+          <span class="hdc-icon">🔥</span>
+          <span class="hdc-name">Medium</span>
+          <span class="hdc-grid">4 × 5 grid</span>
+          <span class="hdc-cards">20 cards · 10 pairs</span>
+          <span class="hdc-tag">A real challenge</span>
+        </button>
+
+        <button class="home-diff-card" data-diff="hard">
+          <div class="hdc-glow"></div>
+          <span class="hdc-icon">💀</span>
+          <span class="hdc-name">Hard</span>
+          <span class="hdc-grid">6 × 6 grid</span>
+          <span class="hdc-cards">36 cards · 18 pairs</span>
+          <span class="hdc-tag">For memory masters</span>
+        </button>
+
+      </div>
+
+      <!-- play button -->
+      <button class="btn btn-play" id="playBtn">
+        <span class="play-icon">▶</span> Play Now
+      </button>
+
+    </div><!-- /home-wrap -->
+  </div><!-- /#homeScreen -->
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       GAME SCREEN
+  ════════════════════════════════════════════════════════ -->
+  <div class="screen hidden" id="gameScreen">
+    <div class="game-wrap">
+
+      <!-- ── GAME HEADER ── -->
+      <header class="game-header">
+        <button class="btn btn-back" id="backBtn" aria-label="Back to home">
+          ← Home
+        </button>
+
+        <div class="game-header-center">
+          <span class="game-diff-badge" id="gameDiffBadge">Easy</span>
+        </div>
+
+        <div class="game-header-right">
+          <button class="icon-btn sm" id="soundBtn2" title="Toggle Sound" aria-label="Toggle Sound">
+            <span id="soundIcon2">🔊</span>
+          </button>
+          <button class="icon-btn sm" id="themeBtn2" title="Toggle Theme" aria-label="Toggle Theme">
+            <span id="themeIcon2">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ── DASHBOARD ── -->
+      <section class="dashboard glass-card">
+        <div class="stat-item">
+          <span class="stat-icon">👆</span>
+          <span class="stat-value" id="movesCount">0</span>
+          <span class="stat-label">Moves</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-icon">⏱️</span>
+          <span class="stat-value" id="timerDisplay">00:00</span>
+          <span class="stat-label">Time</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-icon">✅</span>
+          <span class="stat-value" id="matchesCount">0</span>
+          <span class="stat-label">Matches</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-icon">🏆</span>
+          <span class="stat-value" id="bestScore">--</span>
+          <span class="stat-label">Best</span>
+        </div>
+      </section>
+
+      <!-- ── PROGRESS BAR ── -->
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span class="progress-label">Progress</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <!-- ── GAME BOARD ── -->
+      <main class="game-board-wrap">
+        <div class="game-board" id="gameBoard"></div>
+      </main>
+
+      <!-- ── BOTTOM ACTIONS ── -->
+      <div class="game-actions">
+        <button class="btn btn-secondary" id="restartBtn">
+          <span>🔄</span> Restart
+        </button>
+        <button class="btn btn-primary" id="newGameBtn">
+          <span>🎮</span> New Game
+        </button>
+      </div>
+
+    </div><!-- /game-wrap -->
+  </div><!-- /#gameScreen -->
+
+
+  <!-- ═══════════════ VICTORY MODAL ═══════════════ -->
+  <div class="modal-overlay" id="victoryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal glass-card">
+      <div class="modal-confetti" id="modalConfetti"></div>
+      <div class="modal-trophy">🏆</div>
+      <h2 class="modal-title" id="modalTitle">You Won!</h2>
+      <p class="modal-subtitle">Incredible memory!</p>
+
+      <div class="modal-stats">
+        <div class="modal-stat">
+          <span class="modal-stat-icon">👆</span>
+          <span class="modal-stat-value" id="finalMoves">--</span>
+          <span class="modal-stat-label">Moves</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-icon">⏱️</span>
+          <span class="modal-stat-value" id="finalTime">--</span>
+          <span class="modal-stat-label">Time</span>
+        </div>
+        <div class="modal-stat">
+          <span class="modal-stat-icon">⭐</span>
+          <span class="modal-stat-value" id="finalScore">--</span>
+          <span class="modal-stat-label">Score</span>
+        </div>
+      </div>
+
+      <div class="modal-best" id="newBestWrap" style="display:none">
+        <span class="new-best-badge">🎉 New Best Score!</span>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="playAgainBtn">
+          <span>🎮</span> Play Again
+        </button>
+        <button class="btn btn-secondary" id="changeDiffBtn">
+          <span>🏠</span> Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ CONFETTI CANVAS ═══════════════ -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
